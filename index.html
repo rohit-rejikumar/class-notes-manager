@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class Notes Manager</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript File -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            📚 Class Notes Manager
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#addNote">Add Notes</a>
+            <a href="#notes">My Notes</a>
+            <a href="#archive">Archive</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="container" id="home">
+
+
+        <!-- ================= WELCOME SECTION ================= -->
+
+        <section class="welcome">
+
+            <div>
+                <h1>Welcome to Your Study Space 👋</h1>
+
+                <p>
+                    Organize your notes, manage your subjects
+                    and study smarter.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD STATISTICS ================= -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+
+                <div>
+                    <h3>Total Notes</h3>
+                    <p id="totalNotes">0</p>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+
+                <div>
+                    <h3>Total Subjects</h3>
+                    <p id="totalSubjects">0</p>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">🗂️</div>
+
+                <div>
+                    <h3>Archived Notes</h3>
+                    <p id="totalArchived">0</p>
+                </div>
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ADD NOTES SECTION ================= -->
+
+        <section class="add-note-section" id="addNote">
+
+            <h2 id="formHeading">Add a New Note</h2>
+
+            <form id="noteForm">
+
+                <div class="form-group">
+
+                    <label for="noteTitle">Note Title</label>
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="Enter note title"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="noteSubject">Subject</label>
+
+                    <select id="noteSubject" required>
+
+                        <option value="">Select Subject</option>
+                        <option value="Java">Java</option>
+                        <option value="DSA">DSA</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Database">Database</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="noteContent">Note Content</label>
+
+                    <textarea
+                        id="noteContent"
+                        placeholder="Write your notes here..."
+                        rows="6"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <p class="word-count">
+                    Word Count: <span id="wordCount">0</span>
+                </p>
+
+
+                <button type="submit" id="saveBtn">
+                    Save Note
+                </button>
+
+                <button type="reset" id="cancelBtn">
+                    Clear
+                </button>
+
+            </form>
+
+
+            <!-- API FETCH BUTTON -->
+
+            <div class="api-section">
+
+                <p>Need sample text for your notes?</p>
+
+                <button type="button" id="fetchNoteBtn">
+                    Fetch Sample Text
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MY NOTES SECTION ================= -->
+
+        <section class="notes-section" id="notes">
+
+            <h2>My Notes</h2>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="search-filter">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your notes..."
+                >
+
+
+                <select id="filterSubject">
+
+                    <option value="">All Subjects</option>
+                    <option value="Java">Java</option>
+                    <option value="DSA">DSA</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Database">Database</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- NOTES WILL APPEAR HERE -->
+
+            <div id="notesContainer" class="notes-container">
+
+                <p>No notes available yet. Add your first note!</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ARCHIVE SECTION ================= -->
+
+        <section class="archive-section" id="archive">
+
+            <h2>Archived Notes 🗂️</h2>
+
+
+            <!-- ARCHIVED NOTES WILL APPEAR HERE -->
+
+            <div id="archiveContainer" class="notes-container">
+
+                <p>No archived notes.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+<section class="about-section" id="about">
+
+    <div class="about-heading">
+        <h2>About This Project</h2>
+        <p>Learn more about Class Notes Manager and its developer.</p>
+    </div>
+
+    <div class="about-content">
+
+        <!-- Project Information -->
+
+        <div class="about-card">
+
+            <div class="about-icon">📚</div>
+
+            <h3>Class Notes Manager</h3>
+
+            <p>
+                Class Notes Manager is a simple and user-friendly
+                web application designed to help students organize
+                and manage their academic notes in one place.
+            </p>
+
+            <p>
+                Users can create, edit, search, filter, archive
+                and restore notes according to their subjects.
+                The application also provides automatic word
+                counting and saves notes using browser LocalStorage.
+            </p>
+
+        </div>
+
+
+        <!-- Technologies -->
+
+        <div class="about-card">
+
+            <div class="about-icon">💻</div>
+
+            <h3>Technologies Used</h3>
+
+            <div class="tech-list">
+
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>DOM Manipulation</span>
+                <span>LocalStorage</span>
+                <span>API Fetching</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Developer Information -->
+
+        <div class="about-card developer-card">
+
+            <div class="about-icon">👨‍💻</div>
+
+            <h3>About the Developer</h3>
+
+            <p>
+                Hi! I'm Rohit Rejikumar.
+
+                I'm passionate about learning programming
+                and web development. This project is part
+                of my journey in developing practical
+                applications using web technologies.
+            </p>
+
+            <div class="social-links">
+
+                <a
+                    href="https://github.com/rohit-rejikumar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-btn github-btn"
+                >
+                    GitHub ↗
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/rohit-rejikumar-7824b3384/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-btn linkedin-btn"
+                >
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
